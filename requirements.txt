@@ -1,0 +1,7 @@
+# NimbusPay payments service dependencies.
+# NOTE: versions are intentionally pinned to known-vulnerable releases so the
+# SCA scanner (Trivy) has real CVEs to triage. Do not "fix" these by hand --
+# that is AutoTriage's job in the demo.
+requests==2.19.1
+PyYAML==5.1
+Flask==0.12.2
