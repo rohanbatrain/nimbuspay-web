@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local scanner / triage output
+findings.json
+autotriage-out/
+tickets/
+pull_requests/
+TRACKER.md
+*.db
+
+# Env
+.env

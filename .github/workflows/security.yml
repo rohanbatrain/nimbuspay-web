@@ -1,0 +1,27 @@
+name: NimbusPay security triage
+
+# Runs AutoTriage on every pull request: scan with Semgrep/Trivy/Gitleaks,
+# triage each finding with the Claude agent, and post the verdicts as a comment.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  triage:
+    name: Scan and triage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: AutoTriage
+        uses: rohanbatrain/autotriage@main
+        with:
+          scan-path: "."
+          codeowners: "CODEOWNERS"
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          max-findings: "80"

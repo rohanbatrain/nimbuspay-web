@@ -1,0 +1,8 @@
+# NimbusPay code ownership. AutoTriage reads this file to assign an owner to
+# each security finding (last matching pattern wins). Team handles are
+# illustrative for the demo.
+
+*                        @nimbuspay/security
+services/payments/       @nimbuspay/payments-team
+infra/                   @nimbuspay/platform-team
+requirements.txt         @nimbuspay/payments-team
