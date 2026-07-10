@@ -42,6 +42,17 @@ If no API key is available (for example a pull request from a fork, which can't
 read repository secrets), AutoTriage falls back to a deterministic offline
 backend so the pipeline still produces a summary instead of a red build.
 
+## What the latest run found
+
+On [**PR #1**](https://github.com/rohanbatrain/nimbuspay-web/pull/1), a live run
+triaged **46 findings** into **38 auto-drafted fix PRs**, **5 tickets**, and
+**3 escalations** — and the escalations are the interesting part: the agent
+auto-drafts fixes for the clear-cut issues (SQL injection, public-read buckets,
+open SSH, vulnerable dependencies) at **90–97% confidence**, but escalates the
+genuine judgment calls to a human — for example the **hardcoded credential**
+(which must be *rotated*, not just deleted) and an S3 access-policy decision. It
+acts where it is sure and asks for a human where it is not.
+
 ## The planted issues (what the agent should catch)
 
 | Where | Issue | Class |
